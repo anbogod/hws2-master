@@ -37,9 +37,12 @@ const HW14 = () => {
                 // делает студент
 
                 // сохранить пришедшие данные
-
+                if(res) {
+                    setTechs(res.data.techs)
+                }
                 //
             })
+            .finally(() => setLoading(false))
     }
 
     const onChangeText = (value: string) => {
@@ -48,6 +51,15 @@ const HW14 = () => {
 
         // добавить/заменить значение в квери урла
         // setSearchParams(
+
+        searchParams.set('find', value)
+        setSearchParams(searchParams)
+
+        setSearchParams((prev) => {
+            const next = new URLSearchParams(prev);
+            next.set('find', value);
+            return next;
+        });
 
         //
     }
