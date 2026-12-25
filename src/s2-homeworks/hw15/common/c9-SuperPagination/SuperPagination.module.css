@@ -1,11 +1,18 @@
 .pagination {
     display: flex;
+    align-items: center;
+    margin-bottom: 36px;
 }
 
 .text1 {
+    margin-right: 10px;
+    font-size: 14px;
+    color: #0D0B0C;
 
 }
 
 .text2 {
-
+    margin-left: 10px;
+    font-size: 14px;
+    color: #0D0B0C;
 }

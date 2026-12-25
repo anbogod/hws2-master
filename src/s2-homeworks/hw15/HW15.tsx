@@ -47,26 +47,29 @@ const HW15 = () => {
     const [searchParams, setSearchParams] = useSearchParams()
     const [techs, setTechs] = useState<TechType[]>([])
 
-    const sendQuery = (params: any) => {
+    const sendQuery = (params: ParamsType) => {
         setLoading(true)
         getTechs(params)
             .then((res) => {
                 // делает студент
-
+                if (!res) return
                 // сохранить пришедшие данные
+                setTechs(res.data.techs)
+                setTotalCount(res.data.totalCount)
 
                 //
             })
+            .finally(() => setLoading(false))
     }
 
     const onChangePagination = (newPage: number, newCount: number) => {
         // делает студент
 
-        // setPage(
-        // setCount(
+         setPage(newPage)
+         setCount(newCount)
 
-        // sendQuery(
-        // setSearchParams(
+        sendQuery({sort, page: newPage, count: newCount})
+        setSearchParams({page: String(newPage), count: String(newCount)})
 
         //
     }
@@ -74,18 +77,18 @@ const HW15 = () => {
     const onChangeSort = (newSort: string) => {
         // делает студент
 
-        // setSort(
-        // setPage(1) // при сортировке сбрасывать на 1 страницу
+        setSort(newSort)
+        setPage(1) // при сортировке сбрасывать на 1 страницу
 
-        // sendQuery(
-        // setSearchParams(
+        sendQuery({sort: newSort, page: 1, count: count})
+        setSearchParams({sort: String(newSort), page: String(1), count: String(count)})
 
         //
     }
 
     useEffect(() => {
         const params = Object.fromEntries(searchParams)
-        sendQuery({page: params.page, count: params.count})
+        sendQuery({sort: params.sort || '', page: +params.page || 1, count: +params.count || 4})
         setPage(+params.page || 1)
         setCount(+params.count || 4)
     }, [])
